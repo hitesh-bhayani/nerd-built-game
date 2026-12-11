@@ -15,6 +15,8 @@ Shoot the bugs before they reach the bottom. Every bug is worth 10 points; every
 
 Use the **Color Mode** menu to switch between Terminal Green, Cyberpunk, Amber CRT, and Ocean Blue. Your choice is saved in this browser.
 
+The game makes its arcade sound effects in JavaScript with the Web Audio API—no audio files or libraries. Use **♪ SOUND ON/OFF** to mute or enable them; the first game start unlocks audio in browsers that require a user gesture.
+
 ## Built with
 
 Plain HTML, CSS, JavaScript, and the HTML canvas API. All pixels are homemade; all bugs are virtual.

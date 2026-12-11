@@ -215,6 +215,7 @@
 
     .controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -347,6 +348,7 @@
       <div class="controls">
         <span class="desktop-hint"><kbd>A</kbd> <kbd>D</kbd> move &nbsp; <kbd>SPACE</kbd> ship it</span>
         <span>shoot bugs. save the build.</span>
+        <button class="button" id="sound" type="button" aria-pressed="true">♪ SOUND ON</button>
         <button class="button" id="start" type="button">▶ BOOT GAME</button>
       </div>
       <div class="footer">made in a basement somewhere · no frameworks were harmed · 100% organic pixels</div>
@@ -361,6 +363,7 @@
     const livesOutput = document.querySelector("#lives");
     const levelOutput = document.querySelector("#level");
     const startButton = document.querySelector("#start");
+    const soundButton = document.querySelector("#sound");
     const themePicker = document.querySelector("#theme");
     const keys = new Set();
     const player = { x: canvas.width / 2, y: canvas.height - 42, width: 34, speed: 300, cooldown: 0 };
@@ -370,6 +373,8 @@
     let lives = 3;
     let level = 1;
     let running = false;
+    let soundEnabled = true;
+    let audioContext = null;
     let lastTime = 0;
     let spawnTimer = 0;
     const themes = {
@@ -420,6 +425,57 @@
       }
     }
 
+    function updateSoundButton() {
+      soundButton.textContent = soundEnabled ? "♪ SOUND ON" : "♪ SOUND OFF";
+      soundButton.setAttribute("aria-pressed", String(soundEnabled));
+    }
+
+    function unlockAudio() {
+      if (!soundEnabled) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {
+        soundEnabled = false;
+        soundButton.disabled = true;
+        soundButton.textContent = "AUDIO N/A";
+        soundButton.setAttribute("aria-pressed", "false");
+        return;
+      }
+
+      audioContext ??= new AudioContext();
+      if (audioContext.state === "suspended") {
+        audioContext.resume().catch((error) => console.warn("Could not resume game audio.", error));
+      }
+    }
+
+    function playTone(frequency, delay, duration, waveform, volume) {
+      const start = audioContext.currentTime + delay;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = waveform;
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.01);
+    }
+
+    function playSound(effect) {
+      if (!soundEnabled || !audioContext) return;
+      const sounds = {
+        start: [[440, 0, 0.09, "triangle", 0.025], [660, 0.08, 0.12, "triangle", 0.025]],
+        shoot: [[560, 0, 0.055, "square", 0.012]],
+        hit: [[820, 0, 0.07, "triangle", 0.035], [1120, 0.045, 0.07, "sine", 0.025]],
+        life: [[260, 0, 0.16, "sawtooth", 0.035], [170, 0.12, 0.2, "triangle", 0.03]],
+        gameover: [[220, 0, 0.2, "triangle", 0.04], [150, 0.18, 0.3, "sawtooth", 0.025]]
+      };
+      for (const [frequency, delay, duration, waveform, volume] of sounds[effect]) {
+        playTone(frequency, delay, duration, waveform, volume);
+      }
+    }
+
     function resetGame() {
       score = 0;
       lives = 3;
@@ -439,16 +495,19 @@
     }
 
     function startGame() {
+      unlockAudio();
       resetGame();
       running = true;
       startButton.textContent = "↻ REBOOT";
       canvas.focus();
+      playSound("start");
     }
 
     function shoot() {
       if (player.cooldown <= 0) {
         bullets.push({ x: player.x, y: player.y - 17, speed: 420 });
         player.cooldown = 0.22;
+        playSound("shoot");
       }
     }
 
@@ -494,12 +553,14 @@
         if (bulletIndex !== -1) {
           bullets.splice(bulletIndex, 1);
           bugs.splice(i, 1);
+          playSound("hit");
           score += 10;
           level = 1 + Math.floor(score / 100);
           updateStats();
         } else if (bug.y > canvas.height - 14) {
           bugs.splice(i, 1);
           lives -= 1;
+          playSound(lives <= 0 ? "gameover" : "life");
           updateStats();
           if (lives <= 0) running = false;
         }
@@ -593,6 +654,12 @@
 
     window.addEventListener("blur", () => keys.clear());
     startButton.addEventListener("click", startGame);
+    soundButton.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      updateSoundButton();
+      if (soundEnabled) unlockAudio();
+      playSound("start");
+    });
     themePicker.addEventListener("change", () => applyTheme(themePicker.value));
 
     for (const button of document.querySelectorAll("[data-key]")) {
@@ -608,6 +675,7 @@
     }
 
     applyTheme(readSavedTheme(), false);
+    updateSoundButton();
     updateStats();
     draw();
     requestAnimationFrame(frame);
