@@ -1,0 +1,291 @@
+:root {
+  color-scheme: dark;
+  font-family: "Courier New", monospace;
+  font-synthesis: none;
+  --page-bg: #11130e;
+  --page-glow: #26301c;
+  --scanline: #ffffff04;
+  --window-bg: #171b13;
+  --title-bg: #29341e;
+  --frame: #405032;
+  --accent: #96c75b;
+  --accent-strong: #a9d574;
+  --bright: #efffcf;
+  --text: #d7f7a2;
+  --muted: #aab69a;
+  --subtle: #68765a;
+  --line: #52633c;
+  --game-wrap: #0c100b;
+  --game-bg: #10170f;
+  --grid: #a9d5740b;
+  --button-hover: #40552a;
+  --shadow: #070806;
+  --glow: #96c75b20;
+  --stamp: #b6d38e;
+}
+
+:root[data-theme="cyberpunk"] {
+  --page-bg: #100a18;
+  --page-glow: #3c1747;
+  --scanline: #ffffff08;
+  --window-bg: #1a1022;
+  --title-bg: #32173b;
+  --frame: #69385f;
+  --accent: #ff62d0;
+  --accent-strong: #ff8ce2;
+  --bright: #ffe5fb;
+  --text: #f2c9ed;
+  --muted: #c99dc8;
+  --subtle: #987394;
+  --line: #633e69;
+  --game-wrap: #0d0812;
+  --game-bg: #130d1b;
+  --grid: #ff62d014;
+  --button-hover: #50254f;
+  --shadow: #050307;
+  --glow: #ff62d028;
+  --stamp: #ff9ee5;
+}
+
+:root[data-theme="amber"] {
+  --page-bg: #171006;
+  --page-glow: #403015;
+  --scanline: #fff1c208;
+  --window-bg: #21180b;
+  --title-bg: #3b2a10;
+  --frame: #715329;
+  --accent: #eab54d;
+  --accent-strong: #ffd16c;
+  --bright: #fff0c1;
+  --text: #f4dfa8;
+  --muted: #c7b27f;
+  --subtle: #98855d;
+  --line: #6b542d;
+  --game-wrap: #100b04;
+  --game-bg: #191205;
+  --grid: #ffd16c12;
+  --button-hover: #5a4018;
+  --shadow: #090601;
+  --glow: #eab54d24;
+  --stamp: #e8c776;
+}
+
+:root[data-theme="ocean"] {
+  --page-bg: #08141c;
+  --page-glow: #123647;
+  --scanline: #d5faff08;
+  --window-bg: #0e2029;
+  --title-bg: #143747;
+  --frame: #2d6270;
+  --accent: #53d9e8;
+  --accent-strong: #7ceaf2;
+  --bright: #d9fcff;
+  --text: #bcf8ff;
+  --muted: #9dcbd0;
+  --subtle: #729ba3;
+  --line: #2d5a66;
+  --game-wrap: #061016;
+  --game-bg: #0a1a22;
+  --grid: #53d9e812;
+  --button-hover: #1d5360;
+  --shadow: #02080c;
+  --glow: #53d9e82b;
+  --stamp: #a3eaf0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 16px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 35%, var(--page-glow) 0, transparent 56%),
+    repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 4px),
+    var(--page-bg);
+  color: var(--text);
+}
+
+#root {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+main { width: min(760px, 100%); }
+
+.window {
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  background: var(--window-bg);
+  box-shadow: 8px 8px 0 var(--shadow), 0 0 32px var(--glow);
+}
+
+.titlebar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 2px solid var(--accent);
+  background: var(--title-bg);
+  color: var(--bright);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: .06em;
+}
+
+.titlebar span:last-child { color: var(--stamp); }
+
+.intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 18px 13px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(25px, 6vw, 42px);
+  line-height: .95;
+  letter-spacing: -.08em;
+  text-shadow: 3px 3px 0 var(--line);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.intro-tools {
+  display: grid;
+  justify-items: end;
+  gap: 9px;
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.badge {
+  flex: 0 0 auto;
+  padding: 5px 7px;
+  border: 1px dashed var(--accent-strong);
+  color: var(--text);
+  font-size: 10px;
+  transform: rotate(3deg);
+}
+
+.stats {
+  display: flex;
+  gap: 25px;
+  padding: 10px 18px;
+  border-top: 1px dotted var(--line);
+  border-bottom: 1px dotted var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stats strong { color: var(--bright); }
+
+.game-wrap {
+  position: relative;
+  padding: 12px;
+  background: var(--game-wrap);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--frame);
+  background: var(--game-bg);
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+kbd {
+  padding: 3px 5px;
+  border: 1px solid var(--accent);
+  border-bottom-width: 3px;
+  border-radius: 2px;
+  color: var(--bright);
+  font: inherit;
+}
+
+.button {
+  padding: 8px 12px;
+  border: 2px solid var(--accent-strong);
+  border-radius: 0;
+  background: var(--title-bg);
+  color: var(--bright);
+  font: bold 12px "Courier New", monospace;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.button:hover { background: var(--button-hover); }
+.button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.button:focus-visible, select:focus-visible { outline: 2px solid var(--bright); outline-offset: 3px; }
+
+select {
+  max-width: 150px;
+  padding: 5px 22px 5px 7px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--title-bg);
+  color: var(--bright);
+  font: 11px "Courier New", monospace;
+  cursor: pointer;
+}
+
+.touch-controls {
+  display: none;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px 14px;
+}
+
+.touch-controls .button { min-width: 54px; min-height: 42px; touch-action: none; }
+.touch-controls .fire { min-width: 100px; color: var(--text); }
+
+.footer {
+  padding: 0 18px 14px;
+  color: var(--subtle);
+  font-size: 10px;
+}
+
+@media (pointer: coarse) {
+  .touch-controls { display: flex; }
+  .desktop-hint { display: none; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 12px 9px; }
+  .intro { padding-inline: 12px; }
+  .intro-tools { gap: 6px; }
+  .stats { justify-content: space-between; gap: 8px; padding-inline: 12px; }
+  .controls { padding-inline: 12px; }
+  .badge { font-size: 9px; }
+}

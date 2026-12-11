@@ -1,10 +1,10 @@
 # BUG.EXE
 
-A tiny, one-file HTML5 arcade game with the exact level of polish you'd expect from a developer who said "I can make a game this weekend."
+A tiny, nerdy arcade game about shooting bugs and saving the build. Built with React, TypeScript, and Vite.
 
 ## Play
 
-Open `index.html` in a modern browser. No install, build step, or internet connection needed.
+Open the deployed game at <https://hitesh-bhayani.github.io/nerd-built-game/>.
 
 - **A / D** or **← / →**: move
 - **Space**: shoot
@@ -15,8 +15,15 @@ Shoot the bugs before they reach the bottom. Every bug is worth 10 points; every
 
 Use the **Color Mode** menu to switch between Terminal Green, Cyberpunk, Amber CRT, and Ocean Blue. Your choice is saved in this browser.
 
-The game makes its arcade sound effects in JavaScript with the Web Audio API—no audio files or libraries. Use **♪ SOUND ON/OFF** to mute or enable them; the first game start unlocks audio in browsers that require a user gesture.
+The game synthesizes its arcade sound effects with the Web Audio API—no audio files. Use **♪ SOUND ON/OFF** to mute or enable them.
 
-## Built with
+## Develop
 
-Plain HTML, CSS, JavaScript, and the HTML canvas API. All pixels are homemade; all bugs are virtual.
+Requires Node.js 20.19+ or 22.12+.
+
+```sh
+npm install
+npm run dev
+```
+
+Create a production build with `npm run build`, then preview it with `npm run preview`.
