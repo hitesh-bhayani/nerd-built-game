@@ -9,9 +9,108 @@
     :root {
       color-scheme: dark;
       font-family: "Courier New", monospace;
-      background: #11130e;
-      color: #d7f7a2;
       font-synthesis: none;
+      --page-bg: #11130e;
+      --page-glow: #26301c;
+      --scanline: #ffffff04;
+      --window-bg: #171b13;
+      --title-bg: #29341e;
+      --frame: #405032;
+      --accent: #96c75b;
+      --accent-strong: #a9d574;
+      --bright: #efffcf;
+      --text: #d7f7a2;
+      --muted: #aab69a;
+      --subtle: #68765a;
+      --line: #52633c;
+      --game-wrap: #0c100b;
+      --game-bg: #10170f;
+      --grid: #a9d5740b;
+      --button-hover: #40552a;
+      --shadow: #070806;
+      --glow: #96c75b20;
+      --stamp: #b6d38e;
+      --overlay: #080c08c9;
+      --bug: #ff735e;
+      --ink: #11130e;
+    }
+
+    body[data-theme="cyberpunk"] {
+      --page-bg: #100a18;
+      --page-glow: #3c1747;
+      --scanline: #ffffff08;
+      --window-bg: #1a1022;
+      --title-bg: #32173b;
+      --frame: #69385f;
+      --accent: #ff62d0;
+      --accent-strong: #ff8ce2;
+      --bright: #ffe5fb;
+      --text: #f2c9ed;
+      --muted: #c99dc8;
+      --subtle: #987394;
+      --line: #633e69;
+      --game-wrap: #0d0812;
+      --game-bg: #130d1b;
+      --grid: #ff62d014;
+      --button-hover: #50254f;
+      --shadow: #050307;
+      --glow: #ff62d028;
+      --stamp: #ff9ee5;
+      --overlay: #08040dc9;
+      --bug: #79f4ff;
+      --ink: #100a18;
+    }
+
+    body[data-theme="amber"] {
+      --page-bg: #171006;
+      --page-glow: #403015;
+      --scanline: #fff1c208;
+      --window-bg: #21180b;
+      --title-bg: #3b2a10;
+      --frame: #715329;
+      --accent: #eab54d;
+      --accent-strong: #ffd16c;
+      --bright: #fff0c1;
+      --text: #f4dfa8;
+      --muted: #c7b27f;
+      --subtle: #98855d;
+      --line: #6b542d;
+      --game-wrap: #100b04;
+      --game-bg: #191205;
+      --grid: #ffd16c12;
+      --button-hover: #5a4018;
+      --shadow: #090601;
+      --glow: #eab54d24;
+      --stamp: #e8c776;
+      --overlay: #0b0703ce;
+      --bug: #ff765e;
+      --ink: #171006;
+    }
+
+    body[data-theme="ocean"] {
+      --page-bg: #08141c;
+      --page-glow: #123647;
+      --scanline: #d5faff08;
+      --window-bg: #0e2029;
+      --title-bg: #143747;
+      --frame: #2d6270;
+      --accent: #53d9e8;
+      --accent-strong: #7ceaf2;
+      --bright: #d9fcff;
+      --text: #bcf8ff;
+      --muted: #9dcbd0;
+      --subtle: #729ba3;
+      --line: #2d5a66;
+      --game-wrap: #061016;
+      --game-bg: #0a1a22;
+      --grid: #53d9e812;
+      --button-hover: #1d5360;
+      --shadow: #02080c;
+      --glow: #53d9e82b;
+      --stamp: #a3eaf0;
+      --overlay: #030b10d1;
+      --bug: #ff9475;
+      --ink: #08141c;
     }
 
     * { box-sizing: border-box; }
@@ -22,19 +121,21 @@
       padding: 28px 16px;
       display: grid;
       place-items: center;
+      background-color: var(--page-bg);
+      color: var(--text);
       background:
-        radial-gradient(ellipse at 50% 35%, #26301c 0, transparent 56%),
-        repeating-linear-gradient(0deg, #ffffff04 0 1px, transparent 1px 4px),
-        #11130e;
+        radial-gradient(ellipse at 50% 35%, var(--page-glow) 0, transparent 56%),
+        repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 4px),
+        var(--page-bg);
     }
 
     main { width: min(760px, 100%); }
 
     .window {
       overflow: hidden;
-      border: 2px solid #96c75b;
-      background: #171b13;
-      box-shadow: 8px 8px 0 #070806, 0 0 32px #96c75b20;
+      border: 2px solid var(--accent);
+      background: var(--window-bg);
+      box-shadow: 8px 8px 0 var(--shadow), 0 0 32px var(--glow);
     }
 
     .titlebar {
@@ -42,15 +143,15 @@
       justify-content: space-between;
       gap: 12px;
       padding: 9px 12px;
-      border-bottom: 2px solid #96c75b;
-      background: #29341e;
-      color: #efffcf;
+      border-bottom: 2px solid var(--accent);
+      background: var(--title-bg);
+      color: var(--bright);
       font-size: 13px;
       font-weight: bold;
       letter-spacing: .06em;
     }
 
-    .titlebar span:last-child { color: #b6d38e; }
+    .titlebar span:last-child { color: var(--stamp); }
 
     .intro {
       display: flex;
@@ -62,24 +163,24 @@
 
     h1 {
       margin: 0;
-      color: #d7f7a2;
+      color: var(--text);
       font-size: clamp(25px, 6vw, 42px);
       line-height: .95;
       letter-spacing: -.08em;
-      text-shadow: 3px 3px 0 #476326;
+      text-shadow: 3px 3px 0 var(--line);
     }
 
     .subtitle {
       margin: 8px 0 0;
-      color: #aab69a;
+      color: var(--muted);
       font-size: 12px;
     }
 
     .badge {
       flex: 0 0 auto;
       padding: 5px 7px;
-      border: 1px dashed #9abf6d;
-      color: #c9ef9a;
+      border: 1px dashed var(--accent-strong);
+      color: var(--text);
       font-size: 10px;
       transform: rotate(3deg);
     }
@@ -88,26 +189,26 @@
       display: flex;
       gap: 25px;
       padding: 10px 18px;
-      border-top: 1px dotted #52633c;
-      border-bottom: 1px dotted #52633c;
-      color: #adbd99;
+      border-top: 1px dotted var(--line);
+      border-bottom: 1px dotted var(--line);
+      color: var(--muted);
       font-size: 12px;
     }
 
-    .stats strong { color: #efffcf; }
+    .stats strong { color: var(--bright); }
 
     .game-wrap {
       position: relative;
       padding: 12px;
-      background: #0c100b;
+      background: var(--game-wrap);
     }
 
     canvas {
       display: block;
       width: 100%;
       height: auto;
-      border: 1px solid #405032;
-      background: #10170f;
+      border: 1px solid var(--frame);
+      background: var(--game-bg);
       image-rendering: pixelated;
       touch-action: none;
     }
@@ -118,33 +219,59 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 18px;
-      color: #aab69a;
+      color: var(--muted);
       font-size: 11px;
     }
 
     kbd {
       padding: 3px 5px;
-      border: 1px solid #697b53;
+      border: 1px solid var(--accent);
       border-bottom-width: 3px;
       border-radius: 2px;
-      color: #e6f4ce;
+      color: var(--bright);
       font: inherit;
     }
 
     .button {
       padding: 8px 12px;
-      border: 2px solid #a9d574;
+      border: 2px solid var(--accent-strong);
       border-radius: 0;
-      background: #29341e;
-      color: #efffcf;
+      background: var(--title-bg);
+      color: var(--bright);
       font: bold 12px "Courier New", monospace;
       cursor: pointer;
-      box-shadow: 3px 3px 0 #070806;
+      box-shadow: 3px 3px 0 var(--shadow);
     }
 
-    .button:hover { background: #40552a; }
-    .button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #070806; }
-    .button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .button:hover { background: var(--button-hover); }
+    .button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+    .button:focus-visible, select:focus-visible { outline: 2px solid var(--bright); outline-offset: 3px; }
+
+    .intro-tools {
+      display: grid;
+      justify-items: end;
+      gap: 9px;
+    }
+
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    select {
+      max-width: 150px;
+      padding: 5px 22px 5px 7px;
+      border: 1px solid var(--accent);
+      border-radius: 0;
+      background: var(--title-bg);
+      color: var(--bright);
+      font: 11px "Courier New", monospace;
+      cursor: pointer;
+    }
 
     .touch-controls {
       display: none;
@@ -154,11 +281,11 @@
     }
 
     .touch-controls .button { min-width: 54px; min-height: 42px; touch-action: none; }
-    .touch-controls .fire { min-width: 100px; color: #d7f7a2; }
+    .touch-controls .fire { min-width: 100px; color: var(--text); }
 
     .footer {
       padding: 0 18px 14px;
-      color: #68765a;
+      color: var(--subtle);
       font-size: 10px;
     }
 
@@ -170,13 +297,14 @@
     @media (max-width: 480px) {
       body { padding: 12px 9px; }
       .intro { padding-inline: 12px; }
+      .intro-tools { gap: 6px; }
       .stats { justify-content: space-between; gap: 8px; padding-inline: 12px; }
       .controls { padding-inline: 12px; }
       .badge { font-size: 9px; }
     }
   </style>
 </head>
-<body>
+<body data-theme="terminal">
   <main>
     <section class="window" aria-label="BUG.EXE arcade game">
       <div class="titlebar">
@@ -188,15 +316,26 @@
           <h1>BUG.EXE</h1>
           <p class="subtitle">one dev. zero code reviews. infinite bugs.</p>
         </div>
-        <span class="badge">v0.0.1-ish</span>
+        <div class="intro-tools">
+          <label class="theme-picker" for="theme">
+            COLOR MODE
+            <select id="theme" name="theme">
+              <option value="terminal">Terminal Green</option>
+              <option value="cyberpunk">Cyberpunk</option>
+              <option value="amber">Amber CRT</option>
+              <option value="ocean">Ocean Blue</option>
+            </select>
+          </label>
+          <span class="badge">v0.0.1-ish</span>
+        </div>
       </header>
-      <div class="stats" aria-live="polite">
+      <div class="stats">
         <span>SCORE <strong id="score">0000</strong></span>
         <span>LIVES <strong id="lives">♥ ♥ ♥</strong></span>
         <span>LEVEL <strong id="level">01</strong></span>
       </div>
       <div class="game-wrap">
-        <canvas id="game" width="720" height="420" aria-label="Game field. Move with A and D or arrow keys, shoot with space.">
+        <canvas id="game" width="720" height="420" tabindex="0" aria-label="Game field. Move with A and D or arrow keys, shoot with space.">
           Your browser does not support the HTML canvas game.
         </canvas>
       </div>
@@ -222,6 +361,7 @@
     const livesOutput = document.querySelector("#lives");
     const levelOutput = document.querySelector("#level");
     const startButton = document.querySelector("#start");
+    const themePicker = document.querySelector("#theme");
     const keys = new Set();
     const player = { x: canvas.width / 2, y: canvas.height - 42, width: 34, speed: 300, cooldown: 0 };
     const bullets = [];
@@ -232,7 +372,53 @@
     let running = false;
     let lastTime = 0;
     let spawnTimer = 0;
-    let bugId = 0;
+    const themes = {
+      terminal: {
+        pageBg: "#11130e",
+        canvas: { background: "#10170f", grid: "#a9d5740b", accent: "#96c75b", bright: "#d7f7a2", bug: "#ff735e", ink: "#11130e", overlay: "#080c08c9", muted: "#a9d574", overlayText: "#c3d6aa" }
+      },
+      cyberpunk: {
+        pageBg: "#100a18",
+        canvas: { background: "#130d1b", grid: "#ff62d014", accent: "#ff62d0", bright: "#ffe5fb", bug: "#79f4ff", ink: "#100a18", overlay: "#08040dc9", muted: "#ff8ce2", overlayText: "#f2c9ed" }
+      },
+      amber: {
+        pageBg: "#171006",
+        canvas: { background: "#191205", grid: "#ffd16c12", accent: "#eab54d", bright: "#fff0c1", bug: "#ff765e", ink: "#171006", overlay: "#0b0703ce", muted: "#ffd16c", overlayText: "#f4dfa8" }
+      },
+      ocean: {
+        pageBg: "#08141c",
+        canvas: { background: "#0a1a22", grid: "#53d9e812", accent: "#53d9e8", bright: "#d9fcff", bug: "#ff9475", ink: "#08141c", overlay: "#030b10d1", muted: "#7ceaf2", overlayText: "#bcf8ff" }
+      }
+    };
+    let palette = themes.terminal.canvas;
+
+    function readSavedTheme() {
+      try {
+        const savedTheme = window.localStorage.getItem("bug-exe-theme");
+        return Object.hasOwn(themes, savedTheme) ? savedTheme : "terminal";
+      } catch (error) {
+        console.warn("Could not load the saved theme; using Terminal Green.", error);
+        return "terminal";
+      }
+    }
+
+    function applyTheme(name, save = true) {
+      const theme = themes[name];
+      if (!theme) throw new RangeError(`Unknown theme: ${name}`);
+
+      document.body.dataset.theme = name;
+      document.querySelector('meta[name="theme-color"]').content = theme.pageBg;
+      themePicker.value = name;
+      palette = theme.canvas;
+
+      if (save) {
+        try {
+          window.localStorage.setItem("bug-exe-theme", name);
+        } catch (error) {
+          console.warn("Could not save the selected theme; it will reset on reload.", error);
+        }
+      }
+    }
 
     function resetGame() {
       score = 0;
@@ -253,7 +439,7 @@
     }
 
     function startGame() {
-      if (!running) resetGame();
+      resetGame();
       running = true;
       startButton.textContent = "↻ REBOOT";
       canvas.focus();
@@ -269,7 +455,6 @@
     function spawnBug() {
       const size = 14 + Math.random() * 8;
       bugs.push({
-        id: bugId++,
         x: size + Math.random() * (canvas.width - size * 2),
         y: -size,
         size,
@@ -285,8 +470,8 @@
 
     function update(dt) {
       if (!running) return;
-      const direction = Number(keys.has("ArrowRight") || keys.has("d")) -
-        Number(keys.has("ArrowLeft") || keys.has("a"));
+      const direction = Number(keys.has("ArrowRight") || keys.has("d") || keys.has("right")) -
+        Number(keys.has("ArrowLeft") || keys.has("a") || keys.has("left"));
       player.x = Math.max(20, Math.min(canvas.width - 20, player.x + direction * player.speed * dt));
       player.cooldown -= dt;
       if (keys.has(" ") || keys.has("fire")) shoot();
@@ -329,21 +514,21 @@
       const s = bug.size;
       const x = Math.round(bug.x);
       const y = Math.round(bug.y);
-      ctx.fillStyle = "#ff735e";
+      ctx.fillStyle = palette.bug;
       ctx.fillRect(x - s * .55, y - s * .45, s * 1.1, s * .9);
       ctx.fillRect(x - s * .9, y - s * .18, s * .35, s * .36);
       ctx.fillRect(x + s * .55, y - s * .18, s * .35, s * .36);
       ctx.fillRect(x - s * .5, y + s * .35, s * .24, s * .36);
       ctx.fillRect(x + s * .26, y + s * .35, s * .24, s * .36);
-      ctx.fillStyle = "#11130e";
+      ctx.fillStyle = palette.ink;
       ctx.fillRect(x - s * .25, y - s * .18, 3, 3);
       ctx.fillRect(x + s * .1, y - s * .18, 3, 3);
     }
 
     function draw() {
-      ctx.fillStyle = "#10170f";
+      ctx.fillStyle = palette.background;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "#a9d5740b";
+      ctx.strokeStyle = palette.grid;
       ctx.lineWidth = 1;
       for (let x = 20; x < canvas.width; x += 40) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
@@ -352,33 +537,33 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
       }
 
-      ctx.fillStyle = "#d7f7a2";
+      ctx.fillStyle = palette.bright;
       for (const bullet of bullets) ctx.fillRect(Math.round(bullet.x - 2), Math.round(bullet.y - 7), 4, 12);
       for (const bug of bugs) drawBug(bug);
 
       const px = Math.round(player.x);
       const py = Math.round(player.y);
-      ctx.fillStyle = "#96c75b";
+      ctx.fillStyle = palette.accent;
       ctx.fillRect(px - 15, py - 5, 30, 17);
       ctx.fillRect(px - 9, py - 11, 18, 7);
-      ctx.fillStyle = "#10170f";
+      ctx.fillStyle = palette.ink;
       ctx.fillRect(px - 7, py, 4, 4);
       ctx.fillRect(px + 3, py, 4, 4);
-      ctx.fillStyle = "#d7f7a2";
+      ctx.fillStyle = palette.bright;
       ctx.fillRect(px - 4, py + 7, 8, 2);
 
-      ctx.fillStyle = "#a9d574";
+      ctx.fillStyle = palette.muted;
       ctx.font = "12px Courier New";
       ctx.fillText("> awaiting bugs...", 14, canvas.height - 12);
 
       if (!running) {
-        ctx.fillStyle = "#080c08c9";
+        ctx.fillStyle = palette.overlay;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.textAlign = "center";
-        ctx.fillStyle = "#d7f7a2";
+        ctx.fillStyle = palette.bright;
         ctx.font = "bold 30px Courier New";
         ctx.fillText(lives <= 0 ? "BUILD FAILED" : "INSERT COFFEE", canvas.width / 2, canvas.height / 2 - 12);
-        ctx.fillStyle = "#c3d6aa";
+        ctx.fillStyle = palette.overlayText;
         ctx.font = "14px Courier New";
         ctx.fillText(lives <= 0 ? `score: ${score}  |  press reboot to try again` : "press BOOT GAME to begin", canvas.width / 2, canvas.height / 2 + 20);
         ctx.textAlign = "left";
@@ -394,6 +579,7 @@
     }
 
     window.addEventListener("keydown", (event) => {
+      if (event.target instanceof HTMLElement && event.target.closest("button, select")) return;
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
       if (["ArrowLeft", "ArrowRight", " "].includes(key)) event.preventDefault();
       keys.add(key);
@@ -407,6 +593,7 @@
 
     window.addEventListener("blur", () => keys.clear());
     startButton.addEventListener("click", startGame);
+    themePicker.addEventListener("change", () => applyTheme(themePicker.value));
 
     for (const button of document.querySelectorAll("[data-key]")) {
       const key = button.dataset.key;
@@ -420,6 +607,7 @@
       }
     }
 
+    applyTheme(readSavedTheme(), false);
     updateStats();
     draw();
     requestAnimationFrame(frame);

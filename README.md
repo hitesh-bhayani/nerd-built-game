@@ -8,9 +8,12 @@ Open `index.html` in a modern browser. No install, build step, or internet conne
 
 - **A / D** or **← / →**: move
 - **Space**: shoot
+- **Enter**: start or restart
 - **Touch controls**: available on phones and tablets
 
 Shoot the bugs before they reach the bottom. Every bug is worth 10 points; every 100 points bumps the level and makes the bugs faster. You get three lives.
+
+Use the **Color Mode** menu to switch between Terminal Green, Cyberpunk, Amber CRT, and Ocean Blue. Your choice is saved in this browser.
 
 ## Built with
 
